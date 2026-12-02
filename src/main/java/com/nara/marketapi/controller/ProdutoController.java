@@ -10,6 +10,8 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import com.nara.marketapi.service.ProdutoService;
 
+import jakarta.validation.Valid;
+
 import java.util.List;
 import com.nara.marketapi.Produto;
 
@@ -43,7 +45,7 @@ public class ProdutoController {
     
 
     @PostMapping 
-    public Produto cadastrar(@RequestBody Produto produto) {
+    public Produto cadastrar(@Valid @RequestBody Produto produto) {
         
 
         return produtoService.cadastrar(produto);
@@ -52,6 +54,7 @@ public class ProdutoController {
 
     @PutMapping("/{id}")
     public Produto atualizar (
+        @Valid
         @RequestBody Produto produto, 
         @PathVariable Long id) {
 
